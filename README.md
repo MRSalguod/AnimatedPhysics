@@ -1,17 +1,22 @@
-# AnimatedPhysics
-Adds physics to the blocks created by pim16aap2's AnimatedArchetecture
+# AnimatedPhysics-Reborn
+Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 
 This is an unofficial fork of [bonn2/AnimatedPhysics](https://github.com/bonn2/AnimatedPhysics), ported to Paper 26.4.1 and Java 25.
 
-- Version of this fork: **1.0.0**
+- Version of this fork: **1.0.1**
 - Based on: **AnimatedPhysics 0.1.1**, plus the original's later build updates up to commit [`7ae213e`](https://github.com/bonn2/AnimatedPhysics/commit/7ae213ee2df40125e4fb684e140375df13d491f9)
 
-This fork has its own version numbers, separate from the original's.
+This fork has its own version numbers, separate from the original's. Up to version 1.0.0 it was also named AnimatedPhysics.
+
+The code this fork adds was written with AI (Perplexity), directed and tested by MRSalguod. The original plugin is by bonn2.
 
 ## Requirements
 - [Paper](https://papermc.io/downloads/paper) 26.4.1
 - Java 25
 - [AnimatedArchitecture](https://modrinth.com/plugin/animatedarchitecture) 0.7.2
+
+## Updating from AnimatedPhysics
+Remove the old AnimatedPhysics jar before you add this one, because only one of the two can run. Settings from version 1.0.0 move to `plugins/AnimatedPhysics-Reborn` on the first start.
 
 ## Changes in this fork
 - Barrier collision mode, now the default, which carries players on moving structures
@@ -19,6 +24,7 @@ This fork has its own version numbers, separate from the original's.
 - Players, mobs and items slide to the hinge side when a rising drawbridge gets steep (barrier mode only)
 - A collision button (barrier, shulker or none) in the top right of each structure's AnimatedArchitecture menu
 - A config file with `collision-mode` and `debug-logging`
+- No usage statistics: the original's bStats reporting is removed, so this fork does not count toward its numbers
 
 ## Known limitations
 - Barrier mode moves in one-block steps, so riding a steep drawbridge can still feel rough.
@@ -27,8 +33,3 @@ This fork has its own version numbers, separate from the original's.
 
 ## Building
 Run `./gradlew build` with Java 25. The jar is written to `build/libs`.
-
-## Usage Statistics via bStats
-![bstats](https://bstats.org/signatures/bukkit/AnimatedPhysics.svg)
-
-[View full stats](https://bstats.org/plugin/bukkit/AnimatedPhysics/18565)

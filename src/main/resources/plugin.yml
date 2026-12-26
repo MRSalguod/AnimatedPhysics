@@ -1,8 +1,8 @@
-name: AnimatedPhysics
+name: AnimatedPhysics-Reborn
 version: '${version}'
 main: net.bonn2.animatedphysics.AnimatedPhysics
 api-version: '26.4.1'
-authors: [bonn2]
+authors: [bonn2, MRSalguod]
 description: Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 depend:
   - AnimatedArchitecture

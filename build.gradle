@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'net.bonn2'
-version = '1.0.0'
+version = '1.0.1'
 
 repositories {
     mavenCentral()
@@ -52,5 +52,5 @@ processResources {
 }
 
 tasks.named('jar') {
-    archiveFileName = "AnimatedPhysics-${version}-paper-26.4.1.jar"
+    archiveFileName = "AnimatedPhysics-Reborn-${version}-paper-26.4.1.jar"
 }

@@ -1,6 +1,5 @@
 package net.bonn2.animatedphysics;
 
-import net.bonn2.animatedphysics.bstats.Metrics;
 import net.bonn2.animatedphysics.colliders.BarrierColliders;
 import net.bonn2.animatedphysics.colliders.CollisionMode;
 import net.bonn2.animatedphysics.listeners.AnimatedBlockListener;
@@ -12,7 +11,17 @@ import nl.pim16aap2.animatedarchitecture.spigot.core.AnimatedArchitecturePlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.logging.Level;
+
 public final class AnimatedPhysics extends JavaPlugin {
+
+    /**
+     * The name of the original plugin, which this fork also used up to version 1.0.0.
+     */
+    private static final String OLD_NAME = "AnimatedPhysics";
 
     public static AnimatedPhysics plugin;
 
@@ -44,6 +53,14 @@ public final class AnimatedPhysics extends JavaPlugin {
     public void onEnable() {
         // Plugin startup logic
         plugin = this;
+
+        if (getServer().getPluginManager().getPlugin(OLD_NAME) != null) {
+            getLogger().severe("The older " + OLD_NAME + " plugin is also installed. Remove its jar from the plugins"
+                    + " folder and restart: only one of the two can run.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        moveOldSettings();
 
         saveDefaultConfig();
         debugLogging = getConfig().getBoolean("debug-logging", false);
@@ -78,9 +95,6 @@ public final class AnimatedPhysics extends JavaPlugin {
                 new MenuListener(getAnimatedArchitecturePlugin().getAnimatedArchitectureSpigotPlatform(this).get()),
                 this);
 
-        // Start metrics
-        new Metrics(this, 18565);
-
         // Check for updates
         ModrinthUpdateChecker.check(this);
     }
@@ -88,9 +102,24 @@ public final class AnimatedPhysics extends JavaPlugin {
     @Override
     public void onDisable() {
         // Plugin shutdown logic
+        if (animatedArchitecturePlugin == null) return; // Never finished starting, so there is nothing to clean up
         while (AnimatedBlockListener.instances.size() > 0)
             AnimatedBlockListener.instances.get(0).removeNow();
         BarrierColliders.removeAll();
+    }
+
+    /**
+     * Takes over the settings folder that version 1.0.0 and older saved under the old plugin name.
+     */
+    private void moveOldSettings() {
+        File oldFolder = new File(getDataFolder().getParentFile(), OLD_NAME);
+        if (!oldFolder.isDirectory() || getDataFolder().exists()) return;
+        try {
+            Files.move(oldFolder.toPath(), getDataFolder().toPath());
+            getLogger().info("Moved settings from " + oldFolder + " to " + getDataFolder());
+        } catch (IOException e) {
+            getLogger().log(Level.WARNING, "Failed to move settings from " + oldFolder, e);
+        }
     }
 
     public AnimatedArchitecturePlugin getAnimatedArchitecturePlugin() {
