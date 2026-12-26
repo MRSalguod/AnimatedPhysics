@@ -1,5 +1,6 @@
 package net.bonn2.animatedphysics.listeners;
 
+import net.bonn2.animatedphysics.colliders.CollisionSettings;
 import nl.pim16aap2.animatedarchitecture.core.animation.Animation;
 import nl.pim16aap2.animatedarchitecture.core.api.IAnimatedArchitecturePlatform;
 import nl.pim16aap2.animatedarchitecture.core.api.animatedblock.IAnimatedBlock;
@@ -16,6 +17,8 @@ public class AnimationListener implements IAnimationHook {
 
     private AnimationListener(Animation<@NotNull IAnimatedBlock> animation) {
         this.animation = animation;
+        AnimatedBlockListener.choose(animation.getAnimatedBlocks(),
+                CollisionSettings.get(animation.getStructureSnapshot().getUid()));
     }
 
     @Override

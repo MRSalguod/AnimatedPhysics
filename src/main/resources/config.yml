@@ -1,0 +1,15 @@
+# AnimatedPhysics configuration
+
+# Log extra diagnostics for collision blocks to the server log.
+# Writes one line per block as each animation starts, including the server
+# tick and the calling thread. Intended for investigating physics bugs such
+# as players falling through a structure that is being toggled.
+# Leave this false unless you are diagnosing a problem: it is very chatty.
+debug-logging: false
+
+# How moving structures are made solid. This is the default: each structure can be changed with the button in the
+# top right corner of its AnimatedArchitecture menu (saved in structure-modes.yml).
+#   barrier: invisible barrier blocks follow the structure. Steady footing, moves in one-block steps.
+#   shulker: invisible shulkers move smoothly with the structure, but players may shake while standing on them.
+#   none: no collision while moving.
+collision-mode: barrier

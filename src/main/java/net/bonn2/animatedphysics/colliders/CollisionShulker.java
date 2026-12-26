@@ -11,7 +11,8 @@ import org.bukkit.entity.Shulker;
 
 public class CollisionShulker {
 
-    public static final double SHULKER_OFFSET = 0.74;
+    // Height at which a shulker rides a small armor stand, so that the shulker sits exactly on the block position.
+    public static final double SHULKER_OFFSET = 0.9875;
 
     private final ArmorStand armorStand;
     private final Shulker shulker;
@@ -62,8 +63,29 @@ public class CollisionShulker {
         );
     }
 
+    public Location getLocation() {
+        return shulker.getLocation();
+    }
+
     public void remove() {
         shulker.remove();
         armorStand.remove();
+    }
+
+    /**
+     * Describes the current state of the collision entities for debug logging.
+     *
+     * @return A single-line description of the shulker and its armor stand.
+     */
+    public String describe() {
+        return "shulker[y=" + String.format("%.3f", shulker.getLocation().getY())
+                + ",valid=" + shulker.isValid()
+                + ",dead=" + shulker.isDead()
+                + ",vehicle=" + (shulker.getVehicle() != null)
+                + ",passengers=" + armorStand.getPassengers().size()
+                + "] stand[y=" + String.format("%.3f", armorStand.getLocation().getY())
+                + ",valid=" + armorStand.isValid()
+                + ",dead=" + armorStand.isDead()
+                + "]";
     }
 }
