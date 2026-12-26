@@ -33,7 +33,7 @@ public class ModrinthUpdateChecker {
 
                     // Split versions into comparable parts
                     List<Integer> currentVersion = new ArrayList<>(3);
-                    for (String versionNumber : plugin.getDescription().getVersion().split("\\.")) {
+                    for (String versionNumber : plugin.getPluginMeta().getVersion().split("\\.")) {
                         currentVersion.add(Integer.valueOf(versionNumber));
                     }
 
@@ -46,7 +46,7 @@ public class ModrinthUpdateChecker {
                     if (latestVersion.get(0) > currentVersion.get(0)
                             || (latestVersion.get(1) > currentVersion.get(1) && Objects.equals(latestVersion.get(0), currentVersion.get(0)))
                             || (latestVersion.get(2) > currentVersion.get(2) && Objects.equals(latestVersion.get(0), currentVersion.get(0)) && Objects.equals(latestVersion.get(1), currentVersion.get(1)))) {
-                        plugin.getLogger().warning("An update is available %s -> %s".formatted(plugin.getDescription().getVersion(), latestVersionJson.get("version_number").getAsString()));
+                        plugin.getLogger().warning("An update is available %s -> %s".formatted(plugin.getPluginMeta().getVersion(), latestVersionJson.get("version_number").getAsString()));
                         plugin.getLogger().warning("Latest Changelog:\n%s\n%s\n\nGet it here: https://modrinth.com/plugin/%s/version/%s".formatted(
                                         latestVersionJson.get("name").getAsString(),
                                         latestVersionJson.get("changelog").getAsString(),

@@ -1,6 +1,5 @@
 package net.bonn2.animatedphysics.colliders;
 
-import io.papermc.paper.entity.TeleportFlag;
 import net.kyori.adventure.text.Component;
 import nl.pim16aap2.animatedarchitecture.core.animation.RotatedPosition;
 import nl.pim16aap2.animatedarchitecture.core.api.IWorld;
@@ -57,9 +56,9 @@ public class CollisionShulker {
     }
 
     public void move(RotatedPosition rotatedPosition) {
+        // Since Minecraft 1.21.10 passengers are retained on teleport by default, so no flag is needed.
         armorStand.teleport(
-                new Location(armorStand.getWorld(), rotatedPosition.position().x() + 0.5, rotatedPosition.position().y() - SHULKER_OFFSET, rotatedPosition.position().z() + 0.5),
-                TeleportFlag.EntityState.RETAIN_PASSENGERS
+                new Location(armorStand.getWorld(), rotatedPosition.position().x() + 0.5, rotatedPosition.position().y() - SHULKER_OFFSET, rotatedPosition.position().z() + 0.5)
         );
     }
 
