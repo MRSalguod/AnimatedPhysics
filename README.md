@@ -36,3 +36,5 @@ Run `./gradlew build` with Java 25. The jar is written to `build/libs`.
 
 ## Usage statistics
 The plugin sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/AnimatedPhysics-Reborn/36306), such as the number of servers and players. This is on by default. To turn it off, set `bstats: false` in `plugins/AnimatedPhysics-Reborn/config.yml` and restart the server.
+
+![bStats chart of servers and players](https://bstats.org/signatures/bukkit/AnimatedPhysics-Reborn.svg)
