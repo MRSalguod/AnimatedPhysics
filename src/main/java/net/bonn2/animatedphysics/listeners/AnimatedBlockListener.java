@@ -37,9 +37,9 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
     private static final int TRACE_TICKS = 40;
 
     /**
-     * How far something must be tilted before loose entities start sliding off it.
+     * How far something must be tilted before players and loose entities start sliding off it.
      */
-    private static final double SLIDE_ANGLE = Math.toRadians(15.0);
+    private static final double SLIDE_ANGLE = Math.toRadians(35.0);
 
     /**
      * Horizontal radius, in blocks, within which a player is treated as standing on the structure.
@@ -263,6 +263,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         if (instances.isEmpty())
         {
             EntityCarrier.finishSliding();
+            PlayerSlider.finish();
             carryTask.cancel();
             carryTask = null;
             hopStarts.clear();
@@ -276,7 +277,10 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
             if (player.isDead() || player.isFlying() || player.isInsideVehicle()
                     || player.getGameMode() == GameMode.SPECTATOR)
                 continue;
-            carry(player, colliders);
+            if (PlayerSlider.isSliding(player))
+                PlayerSlider.push(player, lastPositions.get(player.getUniqueId()));
+            else
+                carry(player, colliders);
             lastPositions.put(player.getUniqueId(), player.getLocation());
         }
     }
@@ -350,7 +354,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         for (Player player : Bukkit.getOnlinePlayers())
         {
             if (player.isDead() || player.isFlying() || player.isInsideVehicle()
-                    || player.getGameMode() == GameMode.SPECTATOR)
+                    || player.getGameMode() == GameMode.SPECTATOR || PlayerSlider.isSliding(player))
                 continue;
             final Location location = player.getLocation();
             final double feet = location.getY();
@@ -392,7 +396,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         for (Player player : Bukkit.getOnlinePlayers())
         {
             final Integer start = hopStarts.get(player.getUniqueId());
-            if (start == null || tick - start >= HOP_HOLD_TICKS) continue;
+            if (start == null || tick - start >= HOP_HOLD_TICKS || PlayerSlider.isSliding(player)) continue;
             final Location location = player.getLocation();
             for (BarrierColliders.Cell cell : BarrierColliders.placed())
             {
@@ -433,10 +437,13 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
             listener.lastCell = listener.cell();
             wanted.put(listener.lastCell, listener);
         }
-        riders.forEach((player, listener) -> listener.ride(player));
+        riders.forEach((player, listener) -> {
+            if (!PlayerSlider.start(player, listener)) listener.ride(player);
+        });
         final Set<BarrierColliders.Cell> cells = new HashSet<>(wanted.keySet());
         holdForHops(cells, wanted);
         keepFootingForHops(cells);
+        PlayerSlider.prepare(cells, instances);
         BarrierColliders.update(cells);
         EntityCarrier.carry(entityRiders, wanted);
 
@@ -526,7 +533,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         return collider.y() + 1.0 > feet + 0.001 && collider.y() < feet + PLAYER_HEIGHT;
     }
 
-    private static void debug(String message) {
+    static void debug(String message) {
         if (!AnimatedPhysics.isDebugLogging()) return;
         Bukkit.getLogger().info("[AnimatedPhysics/debug] tick=" + Bukkit.getCurrentTick()
                 + " thread=" + (Bukkit.isPrimaryThread() ? "main" : Thread.currentThread().getName())

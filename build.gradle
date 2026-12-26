@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'net.bonn2'
-version = '0.1.1'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
@@ -51,11 +51,6 @@ processResources {
     }
 }
 
-// Identifies each build by filename, e.g. AnimatedPhysics-0.1.1-paper-26.4.1-20261226-1100.jar.
-// The time is US Mountain time. Override with -PbuildId=<name>.
-def buildId = findProperty('buildId') ?: java.time.ZonedDateTime.now(java.time.ZoneId.of('America/Denver'))
-        .format(java.time.format.DateTimeFormatter.ofPattern('yyyyMMdd-HHmm'))
-
 tasks.named('jar') {
-    archiveFileName = "AnimatedPhysics-${version}-paper-26.4.1-${buildId}.jar"
+    archiveFileName = "AnimatedPhysics-${version}-paper-26.4.1.jar"
 }

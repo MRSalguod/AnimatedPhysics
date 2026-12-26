@@ -19,6 +19,12 @@ public class ModrinthUpdateChecker {
 
     private static final String SLUG = "animatedphysics";
 
+    /**
+     * The version of the original AnimatedPhysics this fork is based on. The fork has its own version number, which can
+     * not be compared to the original's releases.
+     */
+    private static final String BASE_VERSION = "0.1.1";
+
     public static void check(@NotNull JavaPlugin plugin) {
         new BukkitRunnable() {
             @Override
@@ -33,7 +39,7 @@ public class ModrinthUpdateChecker {
 
                     // Split versions into comparable parts
                     List<Integer> currentVersion = new ArrayList<>(3);
-                    for (String versionNumber : plugin.getPluginMeta().getVersion().split("\\.")) {
+                    for (String versionNumber : BASE_VERSION.split("\\.")) {
                         currentVersion.add(Integer.valueOf(versionNumber));
                     }
 
@@ -46,7 +52,7 @@ public class ModrinthUpdateChecker {
                     if (latestVersion.get(0) > currentVersion.get(0)
                             || (latestVersion.get(1) > currentVersion.get(1) && Objects.equals(latestVersion.get(0), currentVersion.get(0)))
                             || (latestVersion.get(2) > currentVersion.get(2) && Objects.equals(latestVersion.get(0), currentVersion.get(0)) && Objects.equals(latestVersion.get(1), currentVersion.get(1)))) {
-                        plugin.getLogger().warning("An update is available %s -> %s".formatted(plugin.getPluginMeta().getVersion(), latestVersionJson.get("version_number").getAsString()));
+                        plugin.getLogger().warning("The original AnimatedPhysics has a new version, which this fork does not include: %s -> %s".formatted(BASE_VERSION, latestVersionJson.get("version_number").getAsString()));
                         plugin.getLogger().warning("Latest Changelog:\n%s\n%s\n\nGet it here: https://modrinth.com/plugin/%s/version/%s".formatted(
                                         latestVersionJson.get("name").getAsString(),
                                         latestVersionJson.get("changelog").getAsString(),
