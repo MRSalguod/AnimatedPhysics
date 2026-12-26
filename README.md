@@ -1,6 +1,8 @@
 # AnimatedPhysics-Reborn
 Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 
+**Download:** [AnimatedPhysics-Reborn on Hangar](https://hangar.papermc.io/MRSalguod/AnimatedPhysics-Reborn)
+
 This is an unofficial fork of [bonn2/AnimatedPhysics](https://github.com/bonn2/AnimatedPhysics), ported to Paper 26.4.1 and Java 25.
 
 - Version of this fork: **1.0.1**
