@@ -1,5 +1,6 @@
 package net.bonn2.animatedphysics;
 
+import net.bonn2.animatedphysics.bstats.Metrics;
 import net.bonn2.animatedphysics.colliders.BarrierColliders;
 import net.bonn2.animatedphysics.colliders.CollisionMode;
 import net.bonn2.animatedphysics.listeners.AnimatedBlockListener;
@@ -14,6 +15,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
 import java.util.logging.Level;
 
 public final class AnimatedPhysics extends JavaPlugin {
@@ -22,6 +24,11 @@ public final class AnimatedPhysics extends JavaPlugin {
      * The name of the original plugin, which this fork also used up to version 1.0.0.
      */
     private static final String OLD_NAME = "AnimatedPhysics";
+
+    /**
+     * This fork's own page: https://bstats.org/plugin/bukkit/AnimatedPhysics-Reborn/36306
+     */
+    private static final int BSTATS_ID = 36306;
 
     public static AnimatedPhysics plugin;
 
@@ -63,6 +70,7 @@ public final class AnimatedPhysics extends JavaPlugin {
         moveOldSettings();
 
         saveDefaultConfig();
+        addBstatsSetting();
         debugLogging = getConfig().getBoolean("debug-logging", false);
         if (debugLogging)
             getLogger().info("Debug logging is enabled (config.yml: debug-logging)");
@@ -95,6 +103,12 @@ public final class AnimatedPhysics extends JavaPlugin {
                 new MenuListener(getAnimatedArchitecturePlugin().getAnimatedArchitectureSpigotPlatform(this).get()),
                 this);
 
+        // Start metrics
+        if (getConfig().getBoolean("bstats", true))
+            new Metrics(this, BSTATS_ID);
+        else
+            getLogger().info("bStats is turned off (config.yml: bstats)");
+
         // Check for updates
         ModrinthUpdateChecker.check(this);
     }
@@ -119,6 +133,23 @@ public final class AnimatedPhysics extends JavaPlugin {
             getLogger().info("Moved settings from " + oldFolder + " to " + getDataFolder());
         } catch (IOException e) {
             getLogger().log(Level.WARNING, "Failed to move settings from " + oldFolder, e);
+        }
+    }
+
+    /**
+     * Adds the {@code bstats} setting to config files saved by version 1.0.0 and older, so it can be found and changed.
+     */
+    private void addBstatsSetting() {
+        if (getConfig().contains("bstats", true)) return;
+        try {
+            Files.writeString(new File(getDataFolder(), "config.yml").toPath(), """
+
+                    # Send anonymous usage statistics to bStats (https://bstats.org), such as the number of servers and players.
+                    # Set to false to turn this off for this plugin only. Takes effect after a restart.
+                    bstats: true
+                    """, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            getLogger().log(Level.WARNING, "Failed to add the bstats setting to config.yml", e);
         }
     }
 

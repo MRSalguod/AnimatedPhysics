@@ -13,3 +13,7 @@ debug-logging: false
 #   shulker: invisible shulkers move smoothly with the structure, but players may shake while standing on them.
 #   none: no collision while moving.
 collision-mode: barrier
+
+# Send anonymous usage statistics to bStats (https://bstats.org), such as the number of servers and players.
+# Set to false to turn this off for this plugin only. Takes effect after a restart.
+bstats: true

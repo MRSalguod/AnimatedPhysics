@@ -23,8 +23,8 @@ Remove the old AnimatedPhysics jar before you add this one, because only one of 
 - Mobs, dropped items and vehicles are carried too (barrier mode only)
 - Players, mobs and items slide to the hinge side when a rising drawbridge gets steep (barrier mode only)
 - A collision button (barrier, shulker or none) in the top right of each structure's AnimatedArchitecture menu
-- A config file with `collision-mode` and `debug-logging`
-- No usage statistics: the original's bStats reporting is removed, so this fork does not count toward its numbers
+- A config file with `collision-mode`, `debug-logging` and `bstats`
+- Usage statistics go to this fork's own bStats page instead of the original's, and can be turned off in the config
 
 ## Known limitations
 - Barrier mode moves in one-block steps, so riding a steep drawbridge can still feel rough.
@@ -33,3 +33,6 @@ Remove the old AnimatedPhysics jar before you add this one, because only one of 
 
 ## Building
 Run `./gradlew build` with Java 25. The jar is written to `build/libs`.
+
+## Usage statistics
+The plugin sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/AnimatedPhysics-Reborn/36306), such as the number of servers and players. This is on by default. To turn it off, set `bstats: false` in `plugins/AnimatedPhysics-Reborn/config.yml` and restart the server.
