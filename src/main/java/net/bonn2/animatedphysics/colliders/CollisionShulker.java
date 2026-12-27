@@ -1,5 +1,6 @@
 package net.bonn2.animatedphysics.colliders;
 
+import io.papermc.paper.entity.TeleportFlag;
 import net.kyori.adventure.text.Component;
 import nl.pim16aap2.animatedarchitecture.core.animation.RotatedPosition;
 import nl.pim16aap2.animatedarchitecture.core.api.IWorld;
@@ -12,12 +13,15 @@ import org.bukkit.entity.Shulker;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class CollisionShulker {
 
     // Height at which a shulker rides a small armor stand, so that the shulker sits exactly on the block position.
-    public static final double SHULKER_OFFSET = 0.9875;
+    // Minecraft 1.20.2 raised it.
+    public static final double SHULKER_OFFSET =
+            List.of("1.20", "1.20.1").contains(Bukkit.getMinecraftVersion()) ? 0.740625 : 0.9875;
 
     private static final String STAND_TAG = "AnimatedPhysicsAS";
     private static final String SHULKER_TAG = "AnimatedPhysicsS";
@@ -71,9 +75,10 @@ public class CollisionShulker {
     }
 
     public void move(RotatedPosition rotatedPosition) {
-        // Since Minecraft 1.21.10 passengers are retained on teleport by default, so no flag is needed.
+        // Before Minecraft 1.21.10, a teleport drops the passengers unless told otherwise.
         armorStand.teleport(
-                new Location(armorStand.getWorld(), rotatedPosition.position().x() + 0.5, rotatedPosition.position().y() - SHULKER_OFFSET, rotatedPosition.position().z() + 0.5)
+                new Location(armorStand.getWorld(), rotatedPosition.position().x() + 0.5, rotatedPosition.position().y() - SHULKER_OFFSET, rotatedPosition.position().z() + 0.5),
+                TeleportFlag.EntityState.RETAIN_PASSENGERS
         );
     }
 

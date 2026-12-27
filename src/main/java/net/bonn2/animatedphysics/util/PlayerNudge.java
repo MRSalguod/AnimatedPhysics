@@ -1,6 +1,8 @@
 package net.bonn2.animatedphysics.util;
 
+import io.papermc.paper.entity.TeleportFlag;
 import net.bonn2.animatedphysics.AnimatedPhysics;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
@@ -13,8 +15,9 @@ import java.util.logging.Level;
 /**
  * Moves a player a short distance without touching their view direction or horizontal momentum.
  * <p>
- * The Bukkit API cannot send a relative rotation, so every API teleport snaps the camera back to the last rotation the
- * server saw. This uses the server's own relative teleport through reflection instead.
+ * Up to Minecraft 1.21.1, Paper's relative teleport flags do this. Later versions no longer send a relative rotation, so
+ * every API teleport snaps the camera back to the last rotation the server saw. There, this uses the server's own
+ * relative teleport through reflection instead.
  */
 public final class PlayerNudge {
 
@@ -34,6 +37,8 @@ public final class PlayerNudge {
             for (String name : new String[]{"X", "Z", "Y_ROT", "X_ROT", "DELTA_X", "DELTA_Z"})
                 relatives.add(relative.getField(name).get(null));
             available = true;
+        } catch (ClassNotFoundException e) {
+            // Minecraft 1.21.1 or older, where the flags work.
         } catch (ReflectiveOperationException e) {
             AnimatedPhysics.plugin.getLogger().log(Level.WARNING,
                     "Smooth player movement is unavailable on this server version", e);
@@ -68,6 +73,10 @@ public final class PlayerNudge {
                         "Smooth player movement failed, falling back to normal teleports", e);
             }
         }
-        player.teleport(player.getLocation().add(dx, y - player.getY(), dz));
+        final Location location = player.getLocation();
+        player.teleport(location.add(dx, y - location.getY(), dz), PlayerTeleportEvent.TeleportCause.PLUGIN,
+                TeleportFlag.Relative.X, TeleportFlag.Relative.Z,
+                TeleportFlag.Relative.YAW, TeleportFlag.Relative.PITCH,
+                TeleportFlag.EntityState.RETAIN_PASSENGERS, TeleportFlag.EntityState.RETAIN_OPEN_INVENTORY);
     }
 }

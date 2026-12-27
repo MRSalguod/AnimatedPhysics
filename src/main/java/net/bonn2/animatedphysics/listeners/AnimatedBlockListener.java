@@ -339,7 +339,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         final BarrierColliders.Cell to = lastCell;
         if (from == null || from.equals(to)) return;
         if (to.x() == from.x() && to.z() == from.z()) return;
-        PlayerNudge.move(player, to.x() - from.x(), player.getY(), to.z() - from.z());
+        PlayerNudge.move(player, to.x() - from.x(), player.getLocation().getY(), to.z() - from.z());
         player.setFallDistance(0);
         debug("ride player=" + player.getName() + " from=" + from + " to=" + to);
     }
@@ -416,15 +416,15 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
         final Vector velocity = new Vector(0.0, HOP_VELOCITY, 0.0);
         if (last != null && last.getWorld().equals(player.getWorld()))
         {
-            final double dx = player.getX() - last.getX();
-            final double dz = player.getZ() - last.getZ();
+            final double dx = player.getLocation().getX() - last.getX();
+            final double dz = player.getLocation().getZ() - last.getZ();
             // Larger distances are teleports, not walking.
             if (dx * dx + dz * dz < 0.16)
                 velocity.setX(dx).setZ(dz);
         }
         player.setVelocity(velocity);
         player.setFallDistance(0);
-        debug("hop player=" + player.getName() + " y=" + String.format("%.3f", player.getY()));
+        debug("hop player=" + player.getName() + " y=" + String.format("%.3f", player.getLocation().getY()));
     }
 
     private static List<Collider> updateBarriers(Map<Player, AnimatedBlockListener> riders,
@@ -600,8 +600,8 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
                 if (position == null) continue;
                 if (!listener.animatedBlock.getWorld().worldName().equals(player.getWorld().getName()))
                     continue;
-                final double dx = player.getX() - (position.position().x() + 0.5);
-                final double dz = player.getZ() - (position.position().z() + 0.5);
+                final double dx = player.getLocation().getX() - (position.position().x() + 0.5);
+                final double dz = player.getLocation().getZ() - (position.position().z() + 0.5);
                 final double distSq = dx * dx + dz * dz;
                 if (distSq < nearestHorizSq)
                 {
@@ -618,7 +618,7 @@ public class AnimatedBlockListener implements IAnimatedBlockHook
 
             Bukkit.getLogger().info("[AnimatedPhysics/trace] tick=" + tick
                     + " player=" + player.getName()
-                    + " y=" + String.format("%.3f", player.getY())
+                    + " y=" + String.format("%.3f", player.getLocation().getY())
                     + " vy=" + String.format("%.3f", player.getVelocity().getY())
                     + " fall=" + String.format("%.2f", player.getFallDistance())
                     + " onGround=" + player.isOnGround()

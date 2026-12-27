@@ -1,5 +1,6 @@
 package net.bonn2.animatedphysics.listeners;
 
+import io.papermc.paper.entity.TeleportFlag;
 import net.bonn2.animatedphysics.colliders.BarrierColliders;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -261,7 +262,8 @@ final class EntityCarrier {
     }
 
     private static void move(Entity entity, Location location) {
-        entity.teleport(location);
+        // Before Minecraft 1.21.10, an entity that is being ridden only teleports with this flag.
+        entity.teleport(location, TeleportFlag.EntityState.RETAIN_PASSENGERS);
         entity.setFallDistance(0);
     }
 }
