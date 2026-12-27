@@ -7,7 +7,7 @@ Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 
 This is an unofficial fork of [bonn2/AnimatedPhysics](https://github.com/bonn2/AnimatedPhysics), ported to Paper 26.4.1 and Java 25.
 
-- Version of this fork: **1.0.1**
+- Version of this fork: **1.0.2**
 - Based on: **AnimatedPhysics 0.1.1**, plus the original's later build updates up to commit [`7ae213e`](https://github.com/bonn2/AnimatedPhysics/commit/7ae213ee2df40125e4fb684e140375df13d491f9)
 
 This fork has its own version numbers, separate from the original's. Up to version 1.0.0 it was also named AnimatedPhysics.
@@ -27,6 +27,7 @@ Remove the old AnimatedPhysics jar before you add this one, because only one of 
 - Mobs, dropped items and vehicles are carried too (barrier mode only)
 - Players, mobs and items slide to the hinge side when a rising drawbridge gets steep (barrier mode only)
 - A collision button (barrier, shulker or none) in the top right of each structure's AnimatedArchitecture menu
+- Invisible shulkers left behind by a server crash in shulker mode are removed
 - A config file with `collision-mode`, `debug-logging` and `bstats`
 - Usage statistics go to this fork's own bStats page instead of the original's, and can be turned off in the config
 

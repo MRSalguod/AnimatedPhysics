@@ -7,12 +7,24 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Shulker;
+
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
 public class CollisionShulker {
 
     // Height at which a shulker rides a small armor stand, so that the shulker sits exactly on the block position.
     public static final double SHULKER_OFFSET = 0.9875;
+
+    private static final String STAND_TAG = "AnimatedPhysicsAS";
+    private static final String SHULKER_TAG = "AnimatedPhysicsS";
+
+    // Entity ids of the colliders in use. An entity gets a new id each time it is loaded from disk, so a collider that is
+    // not in here was left behind.
+    private static final Set<Integer> inUse = new HashSet<>();
 
     private final ArmorStand armorStand;
     private final Shulker shulker;
@@ -23,9 +35,10 @@ public class CollisionShulker {
                 new Location(world, rotatedPosition.position().x() + 0.5, rotatedPosition.position().y() - SHULKER_OFFSET, rotatedPosition.position().z() + 0.5),
                 ArmorStand.class,
                 entity -> {
+                    inUse.add(entity.getEntityId());
                     entity.setPersistent(true);
                     entity.customName(Component.text("AnimatedPhysicsAS"));
-                    entity.addScoreboardTag("AnimatedPhysicsAS");
+                    entity.addScoreboardTag(STAND_TAG);
                     entity.setCustomNameVisible(false);
                     entity.setGravity(false);
                     entity.setBasePlate(false);
@@ -40,9 +53,10 @@ public class CollisionShulker {
                 new Location(world, rotatedPosition.position().x() + 0.5, rotatedPosition.position().y(), rotatedPosition.position().z() + 0.5),
                 Shulker.class,
                 entity -> {
+                    inUse.add(entity.getEntityId());
                     entity.setPersistent(true);
                     entity.customName(Component.text("AnimatedPhysicsS"));
-                    entity.addScoreboardTag("AnimatedPhysicsS");
+                    entity.addScoreboardTag(SHULKER_TAG);
                     entity.setPeek(0);
                     entity.setAware(false);
                     entity.setCustomNameVisible(false);
@@ -70,6 +84,33 @@ public class CollisionShulker {
     public void remove() {
         shulker.remove();
         armorStand.remove();
+        inUse.remove(shulker.getEntityId());
+        inUse.remove(armorStand.getEntityId());
+    }
+
+    /**
+     * Whether the entity is one of the shulkers or armor stands that this plugin uses as colliders.
+     */
+    public static boolean isCollider(Entity entity) {
+        final Set<String> tags = entity.getScoreboardTags();
+        return tags.contains(STAND_TAG) || tags.contains(SHULKER_TAG);
+    }
+
+    /**
+     * Removes the colliders among the given entities that no moving structure uses, such as those saved with the world
+     * before a crash.
+     *
+     * @return The number of entities removed.
+     */
+    public static int removeLeftovers(Collection<? extends Entity> entities) {
+        int removed = 0;
+        for (Entity entity : entities)
+        {
+            if (!isCollider(entity) || inUse.contains(entity.getEntityId())) continue;
+            entity.remove();
+            removed++;
+        }
+        return removed;
     }
 
     /**

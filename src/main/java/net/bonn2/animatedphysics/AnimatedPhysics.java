@@ -6,6 +6,7 @@ import net.bonn2.animatedphysics.colliders.CollisionMode;
 import net.bonn2.animatedphysics.listeners.AnimatedBlockListener;
 import net.bonn2.animatedphysics.listeners.AnimationListener;
 import net.bonn2.animatedphysics.listeners.EntityDamageListener;
+import net.bonn2.animatedphysics.listeners.LeftoverShulkerListener;
 import net.bonn2.animatedphysics.listeners.MenuListener;
 import net.bonn2.animatedphysics.util.ModrinthUpdateChecker;
 import nl.pim16aap2.animatedarchitecture.spigot.core.AnimatedArchitecturePlugin;
@@ -81,6 +82,8 @@ public final class AnimatedPhysics extends JavaPlugin {
 
         // Register Bukkit events
         getServer().getPluginManager().registerEvents(new EntityDamageListener(), this);
+        getServer().getPluginManager().registerEvents(new LeftoverShulkerListener(), this);
+        LeftoverShulkerListener.removeLoaded();
 
         // Get animated architecture instance
         animatedArchitecturePlugin =
