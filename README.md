@@ -1,3 +1,5 @@
+![AnimatedPhysics-Reborn: a player balancing on a rising drawbridge](docs/banner.png)
+
 # AnimatedPhysics-Reborn
 Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 
