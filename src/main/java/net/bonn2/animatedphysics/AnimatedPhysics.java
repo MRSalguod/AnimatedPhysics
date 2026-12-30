@@ -8,9 +8,10 @@ import net.bonn2.animatedphysics.listeners.AnimationListener;
 import net.bonn2.animatedphysics.listeners.EntityDamageListener;
 import net.bonn2.animatedphysics.listeners.LeftoverShulkerListener;
 import net.bonn2.animatedphysics.listeners.MenuListener;
-import net.bonn2.animatedphysics.util.ModrinthUpdateChecker;
+import net.bonn2.animatedphysics.util.Notices;
 import nl.pim16aap2.animatedarchitecture.spigot.core.AnimatedArchitecturePlugin;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -70,8 +71,9 @@ public final class AnimatedPhysics extends JavaPlugin {
         }
         moveOldSettings();
 
+        boolean firstInstall = !new File(getDataFolder(), "config.yml").exists();
         saveDefaultConfig();
-        addBstatsSetting();
+        addNewSettings();
         debugLogging = getConfig().getBoolean("debug-logging", false);
         if (debugLogging)
             getLogger().info("Debug logging is enabled (config.yml: debug-logging)");
@@ -107,13 +109,17 @@ public final class AnimatedPhysics extends JavaPlugin {
                 this);
 
         // Start metrics
-        if (getConfig().getBoolean("bstats", true))
+        boolean bstats = getConfig().getBoolean("bstats", true);
+        if (bstats)
             new Metrics(this, BSTATS_ID);
         else
             getLogger().info("bStats is turned off (config.yml: bstats)");
 
-        // Check for updates
-        ModrinthUpdateChecker.check(this);
+        // Check for updates and tell the server's operators what they should know
+        boolean updateChecker = getConfig().getBoolean("update-checker", true);
+        if (!updateChecker)
+            getLogger().info("The update checker is turned off (config.yml: update-checker)");
+        new Notices(this, updateChecker).start(firstInstall, bstats && isBstatsOnForServer());
     }
 
     @Override
@@ -140,20 +146,40 @@ public final class AnimatedPhysics extends JavaPlugin {
     }
 
     /**
-     * Adds the {@code bstats} setting to config files saved by version 1.0.0 and older, so it can be found and changed.
+     * Adds settings that did not exist yet when an older version saved config.yml, so they can be found and changed.
      */
-    private void addBstatsSetting() {
-        if (getConfig().contains("bstats", true)) return;
-        try {
-            Files.writeString(new File(getDataFolder(), "config.yml").toPath(), """
+    private void addNewSettings() {
+        addSetting("bstats", """
 
-                    # Send anonymous usage statistics to bStats (https://bstats.org), such as the number of servers and players.
-                    # Set to false to turn this off for this plugin only. Takes effect after a restart.
-                    bstats: true
-                    """, StandardOpenOption.APPEND);
+                # Send anonymous usage statistics to bStats (https://bstats.org), such as the number of servers and players.
+                # Set to false to turn this off for this plugin only. Takes effect after a restart.
+                bstats: true
+                """);
+        addSetting("update-checker", """
+
+                # Check Hangar for new versions of this plugin at startup and every 12 hours. A new version is announced once in the
+                # console and once to each operator in chat. Nothing is downloaded or installed.
+                # Set to false to turn this off. Takes effect after a restart.
+                update-checker: true
+                """);
+    }
+
+    private void addSetting(String key, String text) {
+        if (getConfig().contains(key, true)) return;
+        try {
+            Files.writeString(new File(getDataFolder(), "config.yml").toPath(), text, StandardOpenOption.APPEND);
         } catch (IOException e) {
-            getLogger().log(Level.WARNING, "Failed to add the bstats setting to config.yml", e);
+            getLogger().log(Level.WARNING, "Failed to add the " + key + " setting to config.yml", e);
         }
+    }
+
+    /**
+     * Whether the server's own bStats setting, which covers all plugins, allows statistics. {@link Metrics} creates the
+     * file, so this is only meaningful after that has started.
+     */
+    private boolean isBstatsOnForServer() {
+        File config = new File(getDataFolder().getParentFile(), "bStats/config.yml");
+        return YamlConfiguration.loadConfiguration(config).getBoolean("enabled", true);
     }
 
     public AnimatedArchitecturePlugin getAnimatedArchitecturePlugin() {

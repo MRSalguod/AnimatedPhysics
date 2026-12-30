@@ -17,3 +17,8 @@ collision-mode: barrier
 # Send anonymous usage statistics to bStats (https://bstats.org), such as the number of servers and players.
 # Set to false to turn this off for this plugin only. Takes effect after a restart.
 bstats: true
+
+# Check Hangar for new versions of this plugin at startup and every 12 hours. A new version is announced once in the
+# console and once to each operator in chat. Nothing is downloaded or installed.
+# Set to false to turn this off. Takes effect after a restart.
+update-checker: true

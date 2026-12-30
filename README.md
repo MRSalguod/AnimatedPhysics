@@ -9,7 +9,7 @@ Adds physics to the blocks created by pim16aap2's AnimatedArchitecture
 
 This is an unofficial fork of [bonn2/AnimatedPhysics](https://github.com/bonn2/AnimatedPhysics), for Paper 1.20.1 to 26.4.1.
 
-- Version of this fork: **1.1.0**
+- Version of this fork: **1.2.0**
 - Based on: **AnimatedPhysics 0.1.1**, plus the original's later build updates up to commit [`7ae213e`](https://github.com/bonn2/AnimatedPhysics/commit/7ae213ee2df40125e4fb684e140375df13d491f9)
 
 This fork has its own version numbers, separate from the original's. Up to version 1.0.0 it was also named AnimatedPhysics.
@@ -31,14 +31,14 @@ Remove the old AnimatedPhysics jar before you add this one, because only one of 
 - Players, mobs and items slide to the hinge side when a rising drawbridge gets steep (barrier mode only)
 - A collision button (barrier, shulker or none) in the top right of each structure's AnimatedArchitecture menu
 - Invisible shulkers left behind by a server crash in shulker mode are removed
-- A config file with `collision-mode`, `debug-logging` and `bstats`
-- Usage statistics go to this fork's own bStats page instead of the original's, and can be turned off in the config
+- A config file with `collision-mode`, `debug-logging`, `bstats` and `update-checker`
+- Usage statistics go to this fork's own bStats page instead of the original's, and can be turned off in the config. The first install says so once.
+- New versions of this fork are announced once in the console and once to each operator in chat. Set `update-checker: false` in the config to turn this off. The original's update check is gone.
 
 ## Known limitations
 - Minecraft 1.20 and older are not supported, because AnimatedArchitecture 0.7.2 does not load there.
 - Barrier mode moves in one-block steps, so riding a steep drawbridge can still feel rough.
 - The menu button relies on the layout of AnimatedArchitecture's menu, so an update to that plugin could remove it.
-- The update checker only reports new versions of the original project, not of this fork.
 
 ## Building
 Run `./gradlew build` with Java 25. The jar is written to `build/libs`.
